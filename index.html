@@ -137,7 +137,6 @@
       border: none;
     }
 
-    /* Placeholder visual caso o vídeo ainda não esteja colado */
     .vsl-placeholder {
       width: 100%;
       height: 100%;
@@ -305,6 +304,85 @@
     .feature-card p {
       font-size: 0.88rem;
       color: var(--muted);
+    }
+
+    /* Card em destaque: RecebeAí */
+    .recebeai-card {
+      background: rgba(9, 11, 16, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0 28px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .recebeai-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .recebeai-card h4 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .recebeai-card p {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 680px;
+    }
+
+    .recebeai-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .recebeai-btn-primary {
+      flex: 1;
+      min-width: 210px;
+      text-align: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      color: #05080f;
+      font-weight: 800;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .recebeai-btn-secondary {
+      flex: 1;
+      min-width: 210px;
+      text-align: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .recebeai-btn-primary:hover,
+    .recebeai-btn-secondary:hover {
+      transform: translateY(-2px);
     }
 
     .cta-btn {
@@ -500,8 +578,25 @@
           </div>
         </div>
 
+        <!-- Card em Destaque: RecebeAí -->
+        <div class="recebeai-card">
+          <div class="recebeai-badge">SaaS em Destaque • Gestão de Cobrança</div>
+          <h4>RecebeAí</h4>
+          <p>
+            Organize sua carteira de recebíveis com <strong>importação CSV/Excel, Aging, DSO e fluxo Kanban</strong>. Sem taxas sobre cobranças e sem trocar de banco.
+          </p>
+          <div class="recebeai-actions">
+            <a href="quiz-recebeai.html" class="recebeai-btn-primary">
+              🎯 Fazer Diagnóstico Gratuito →
+            </a>
+            <a href="https://aplicativo-saas-recebeai.vercel.app/" target="_blank" rel="noopener" class="recebeai-btn-secondary">
+              💻 Conhecer a Plataforma
+            </a>
+          </div>
+        </div>
+
         <a href="https://www.youtube.com/@alexsilva-negocios-online" target="_blank" rel="noopener" class="cta-btn cta-apps">
-          Conhecer meus Apps & Projetos →
+          Ver demonstrações no YouTube →
         </a>
       </div>
 
@@ -512,79 +607,3 @@
         <p class="lead">
           Materiais estruturados, guias ilustrados, quizzes interativos e recursos guiados criados para economizar tempo e entregar direção clara sem enrolação.
         </p>
-
-        <div class="features-grid">
-          <div class="feature-card">
-            <h4>Aplicação Imediata</h4>
-            <p>Sem teoria infinita: conteúdo organizado em passos práticos para você aplicar hoje.</p>
-          </div>
-          <div class="feature-card">
-            <h4>Experiência Personalizada</h4>
-            <p>Quizzes e trilhas que direcionam exatamente o que você precisa para o seu cenário.</p>
-          </div>
-          <div class="feature-card">
-            <h4>Acesso Rápido e Simples</h4>
-            <p>Materiais digitais compatíveis com celular e computador para consultar quando quiser.</p>
-          </div>
-        </div>
-
-        <a href="https://www.instagram.com/alexsilvanegociosonline/" target="_blank" rel="noopener" class="cta-btn cta-produtos">
-          Explorar Produtos Digitais →
-        </a>
-      </div>
-    </section>
-
-    <!-- Método P.E.R.A. -->
-    <section id="metodo" class="pera-section">
-      <h2>Método P.E.R.A.</h2>
-      <p class="section-sub">O processo que guia cada aplicativo e produto digital que eu coloco no ar.</p>
-      <div class="pera-grid">
-        <div class="pera-card">
-          <div class="pera-letter">P</div>
-          <h4>Pensar</h4>
-          <p>Entender a dor real antes de escrever uma linha de código ou criar qualquer material.</p>
-        </div>
-        <div class="pera-card">
-          <div class="pera-letter">E</div>
-          <h4>Explorar</h4>
-          <p>Testar caminhos, validar a melhor arquitetura e simplificar o que é complexo.</p>
-        </div>
-        <div class="pera-card">
-          <div class="pera-letter">R</div>
-          <h4>Resolver</h4>
-          <p>Entregar uma solução funcional, rápida e pronta para gerar resultado na prática.</p>
-        </div>
-        <div class="pera-card">
-          <div class="pera-letter">A</div>
-          <h4>Aprimorar</h4>
-          <p>Evoluir continuamente com base no uso real para deixar tudo mais simples e eficiente.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="social-links">
-        <a href="https://www.youtube.com/@alexsilva-negocios-online" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/alexsilvanegociosonline/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-      <div class="copyright">
-        © 2026 Alex Silva - Negócios Online • Todos os direitos reservados.
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    function switchTab(target) {
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.target === target);
-      });
-      document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.remove('active');
-      });
-      document.getElementById('panel-' + target).classList.add('active');
-    }
-  </script>
-</body>
-</html>
