@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz: O Código da Ceia de Natal | Alex Silva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0708;
+      --surface: rgba(24, 15, 17, 0.9);
+      --surface-hover: rgba(38, 22, 25, 0.95);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-active: rgba(245, 158, 11, 0.75);
+      --text: #f9fafb;
+      --muted: #b0a6a8;
+      --accent-red: #dc2626;
+      --accent-gold: #f59e0b;
+      --accent-green: #10b981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.18), transparent 38%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    .container { width: 100%; max-width: 560px; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 999px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .back-link { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .back-link:hover { color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+    }
+
+    .progress-wrap { margin-bottom: 24px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      width: 100%; height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .screen { display: none; animation: fadeSlide 0.3s ease forwards; }
+    .screen.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    h1 { font-size: 1.68rem; font-weight: 900; line-height: 1.22; margin-bottom: 12px; }
+    h1 span.gold {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2.question-title { font-size: 1.3rem; font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+    p.subtitle { color: var(--muted); font-size: 0.95rem; line-height: 1.55; margin-bottom: 22px; }
+
+    .options-grid { display: flex; flex-direction: column; gap: 12px; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .option-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-active);
+      transform: translateY(-2px);
+    }
+    .option-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .option-text strong { display: block; font-size: 0.96rem; margin-bottom: 2px; }
+    .option-text span { display: block; font-size: 0.8rem; color: var(--muted); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 100%; padding: 16px 22px; border: none; border-radius: 14px;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+      color: #0b0708; font-family: inherit; font-size: 1rem; font-weight: 800;
+      text-decoration: none; cursor: pointer;
+      box-shadow: 0 12px 30px rgba(220, 38, 38, 0.28);
+      transition: transform 0.18s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      margin-top: 16px; background: none; border: none; color: var(--muted);
+      font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); }
+
+    .result-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7; margin-bottom: 14px;
+    }
+
+    .checklist { list-style: none; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+    .checklist li { font-size: 0.9rem; color: #e5e7eb; display: flex; gap: 10px; line-height: 1.45; }
+    .check-dot { color: var(--accent-gold); font-weight: 900; }
+
+    .loader-box { text-align: center; padding: 36px 10px; }
+    .spinner {
+      width: 50px; height: 50px; border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--accent-gold);
+      margin: 0 auto 18px;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .micro-note { text-align: center; font-size: 0.76rem; color: var(--muted); margin-top: 12px; }
+    footer { text-align: center; margin-top: 22px; font-size: 0.76rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand-badge">🎄 O Código da Ceia</div>
+      <a href="index.html#frentes" class="back-link">← Voltar</a>
+    </div>
+
+    <div class="card">
+      <div class="progress-wrap" id="progressWrap" style="display: none;">
+        <div class="progress-meta">
+          <span id="stepLabel">Pergunta 1 de 4</span>
+          <span id="percentLabel">25%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <!-- INTRO -->
+      <section class="screen active" id="screen-intro">
+        <div class="eyebrow">Quiz Rápido • Natal sem Estresse</div>
+        <h1>Qual é o cardápio ideal para a sua <span class="gold">Ceia de Natal?</span></h1>
+        <p class="subtitle">
+          Responda 4 perguntas rápidas e descubra como montar uma ceia inesquecível com <strong>lista de compras pronta, receitas e organização total</strong> — sem passar o dia inteiro na cozinha.
+        </p>
+        <button class="btn-primary" onclick="showStep(1)">Descobrir Meu Cardápio Ideal →</button>
+        <p class="micro-note">Leva menos de 40 segundos</p>
+      </section>
+
+      <!-- Q1 -->
+      <section class="screen" id="screen-q1">
+        <div class="eyebrow">Etapa 1 • Convidados</div>
+        <h2 class="question-title">Para quantas pessoas você vai preparar a ceia?</h2>
+        <p class="subtitle">Isso define as quantidades certas para não faltar nem sobrar demais.</p>
+        <div class="options-grid">
+          <button class="option-btn" onclick="selectAnswer('pessoas', 'Até 6 pessoas', 1)">
+            <div class="option-icon">👨‍👩‍👧</div>
+            <div class="option-text"><strong>Até 6 pessoas</strong><span>Reunião íntima e prática</span></div>
+          </button>
+          <button class="option-btn" onclick="selectAnswer('pessoas', '7 a 12 pessoas', 1)">
+            <div class="option-icon">🍽️</div>
+            <div class="option-text"><strong>7 a 12 pessoas</strong><span>Família reunida em volta da mesa</span></div>
+          </button>
+          <button class="option-btn" onclick="selectAnswer('pessoas', 'Mais de 12 pessoas', 1)">
+            <div class="option-icon">🎉</div>
+            <div class="option-text"><strong>Mais de 12 pessoas</strong><span>Casa cheia e organização redobrada</span></div>
+          </button>
+        </div>
+        <button class="btn-ghost" onclick="goToIntro()">← Voltar</button>
+      </section>
+
+      <!-- Q2 -->
+      <section class="screen" id="screen-q2">
+        <div class="eyebrow">Etapa 2 • Estilo</div>
+        <h2 class="question-title">Qual estilo combina mais com a sua família?</h2>
+        <p class="subtitle">Escolha o clima que você quer entregar na mesa.</p>
+        <div class="options-grid">
+          <button class="option-btn" onclick="selectAnswer('estilo', 'Tradicional e afetiva', 2)">
+            <div class="option-icon">🍗</div>
+            <div class="option-text"><strong>Tradicional e afetiva</strong><span>Os clássicos que todo mundo ama</span></div>
+          </button>
+          <button class="option-btn" onclick="selectAnswer('estilo', 'Prática e econômica', 2)">
+            <div class="option-icon">💰</div>
+            <div class="option-text"><strong>Prática e econômica</strong><span>Sabor incrível gastando menos no mercado</span></div>
+          </button>
+          <button class="option-btn" onclick="selectAnswer('estilo', 'Sofisticada para impressionar', 2)">
+            <div class="option-icon">✨</div>
+            <div class="option-text"><strong>Sofisticada para impressionar</strong><span>Mesa linda com pratos marcantes</span></div>
+          </button>
+        </div>
+        <button class="btn-ghost" onclick="showStep(1)">← Pergunta anterior</button>
+      </section>
+
+      <!-- Q3 -->
+      <section class="screen" id="screen-q3">
+        <div class="eyebrow">Etapa 3 • Tempo</div>
+        <h2 class="question-title">Qual é o seu maior medo na hora de preparar a ceia?</h2>
+        <p class="subtitle">Vamos te mostrar como evitar exatamente isso.</p>
+        <div class="options-grid">
+          <button class="option-btn" onclick="selectAnswer('medo', 'Ficar exausto(a) na cozinha', 3)">
+            <div class="option-icon">🥵</div>
+            <div class="option-text"><strong>Ficar o dia inteiro na cozinha</strong><span>E não conseguir aproveitar a festa</span></div>
+          </button>
+          <button class="option-btn" onclick="selectAnswer('medo', 'Esquecer ingredientes ou gastar demais', 3)">
+            <div class="option-icon">🛒</div>
+            <div class="option-text"><strong>Errar nas compras</strong><span>Gastar além da conta ou faltar item na hora H</span></div>
+          </button>
+          <button class="option-btn" onclick="selectAnswer('medo', 'Não acertar o ponto dos pratos', 3)">
+            <div class="option-icon">⏰</div>
+            <div class="option-text"><strong>Atrasar ou errar o ponto</strong><span>Servir a ceia fria ou fora do tempo</span></div>
+          </button>
+        </div>
+        <button class="btn-ghost" onclick="showStep(2)">← Pergunta anterior</button>
+      </section>
+
+      <!-- Q4 -->
+      <section class="screen" id="screen-q4">
+        <div class="eyebrow">Etapa 4 • Planejamento</div>
+        <h2 class="question-title">Você prefere receber tudo pronto em um único guia passo a passo?</h2>
+        <p class="subtitle">Cardápios completos, receitas testadas e lista de compras pronta.</p>
+        <div class="options-grid">
+          <button class="option-btn" onclick="selectAnswer('guia', 'Sim, quero praticidade total', 4)">
+            <div class="option-icon">✅</div>
+            <div class="option-text"><strong>Sim, quero praticidade total</strong><span>Só seguir a lista e aproveitar o Natal</span></div>
+          </button>
+          <button class="option-btn" onclick="selectAnswer('guia', 'Sim, quero opções para escolher', 4)">
+            <div class="option-icon">📋</div>
+            <div class="option-text"><strong>Quero opções de cardápios</strong><span>Para adaptar ao gosto de todos</span></div>
+          </button>
+        </div>
+        <button class="btn-ghost" onclick="showStep(3)">← Pergunta anterior</button>
+      </section>
+
+      <!-- LOADING -->
+      <section class="screen" id="screen-loading">
+        <div class="loader-box">
+          <div class="spinner"></div>
+          <h2 class="question-title">Montando sua recomendação de Natal...</h2>
+          <p class="subtitle" style="margin-bottom:0;">Combinando estilo, quantidade de convidados e praticidade.</p>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="screen" id="screen-result">
+        <div class="result-badge">✓ Resultado Pronto</div>
+        <h2 class="question-title">O seu guia ideal é: O Código da Ceia</h2>
+        <p class="subtitle" id="resultDesc"></p>
+        <ul class="checklist">
+          <li><span class="check-dot">✓</span><span><strong>3 cardápios completos</strong> com 9 itens cada (para você escolher o que mais combina).</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Receitas passo a passo</strong> para acertar o ponto sem correria.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Lista de compras organizada</strong> para economizar tempo e dinheiro no mercado.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Garantia de 7 dias</strong> para testar sem risco.</span></li>
+        </ul>
+        <a href="o-codigo-da-ceia.html" class="btn-primary">
+          Ver Guia Completo — R$ 67 →
+        </a>
+        <p class="micro-note">Acesso imediato após a confirmação</p>
+      </section>
+    </div>
+
+    <footer>© 2026 Alex Silva - Negócios Online</footer>
+  </div>
+
+  <script>
+    const totalSteps = 4;
+    const answers = {};
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+    function showStep(step) {
+      document.getElementById('progressWrap').style.display = 'block';
+      const pct = Math.round((step / totalSteps) * 100);
+      document.getElementById('stepLabel').textContent = `Pergunta ${step} de ${totalSteps}`;
+      document.getElementById('percentLabel').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      showScreen(`screen-q${step}`);
+    }
+    function goToIntro() {
+      document.getElementById('progressWrap').style.display = 'none';
+      showScreen('screen-intro');
+    }
+    function selectAnswer(key, value, step) {
+      answers[key] = value;
+      if (step < totalSteps) {
+        showStep(step + 1);
+      } else {
+        document.getElementById('progressWrap').style.display = 'none';
+        showScreen('screen-loading');
+        setTimeout(() => {
+          document.getElementById('resultDesc').textContent =
+            `Para ${answers.pessoas.toLowerCase()} no estilo "${answers.estilo}", o Código da Ceia elimina o medo de "${answers.medo.toLowerCase()}" com um passo a passo pronto.`;
+          showScreen('screen-result');
+        }, 1200);
+      }
+    }
+  </script>
+</body>
+</html>
