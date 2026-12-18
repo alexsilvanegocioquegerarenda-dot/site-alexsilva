@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Silva - Negócios Online | Apps e Soluções Digitais</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body {
+      background: #0b0f19;
+      color: #f8fafc;
+      line-height: 1.5;
+      padding: 24px 16px 60px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; padding: 36px 0 42px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 32px; margin-bottom: 12px; color: #ffffff; }
+    header p { max-width: 620px; margin: 0 auto; color: #cbd5e1; font-size: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .card {
+      background: #131a2a;
+      border: 1px solid #24304a;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .tag-saas { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .tag-natal { background: rgba(212, 175, 55, 0.2); color: #f6e09a; }
+    .tag-digital { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
+    .card h2 { font-size: 20px; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14px; color: #cbd5e1; margin-bottom: 20px; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: #38bdf8; color: #0b0f19; }
+    .btn-gold { background: linear-gradient(90deg, #d4af37, #f3d57a); color: #2a070b; }
+    .btn-purple { background: #a855f7; color: #fff; }
+    .socials {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid #1e293b;
+    }
+    .socials h3 { font-size: 18px; margin-bottom: 14px; color: #e2e8f0; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .social-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid #334155;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Alex Silva • Negócios Online</div>
+      <h1>Aplicativos, SaaS e Produtos Digitais</h1>
+      <p>Soluções práticas de gestão, cobrança e organização desenvolvidas para facilitar o dia a dia de empresas e famílias.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag tag-saas">SaaS • Gestão de Cobranças</span>
+          <h2>RecebeAí</h2>
+          <p>Plataforma de gestão de recebíveis e cobranças com importação CSV/Excel, análise de Aging, DSO e quadro Kanban. Sem taxas por transação.</p>
+        </div>
+        <a href="https://aplicativo-saas-recebeai.vercel.app/" target="_blank" class="btn btn-primary">Conhecer o RecebeAí →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag tag-natal">Especial de Natal</span>
+          <h2>O Código da Ceia</h2>
+          <p>Quiz interativo e 6 e-books ilustrados com cardápios completos, média de preço, sobremesas clássicas, lista de compras e cronograma de 24h.</p>
+        </div>
+        <a href="https://ceia.alexsilva-negocios-online.com.br" class="btn btn-gold">Fazer o Quiz da Ceia →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag tag-digital">Produto Digital</span>
+          <h2>Protocolo Noite Tranquila</h2>
+          <p>Guia prático com quiz personalizado, e-books ilustrados e áudios guiados para melhorar o descanso e a rotina noturna.</p>
+        </div>
+        <a href="#" class="btn btn-purple">Em Breve / Acessar →</a>
+      </div>
+    </div>
+
+    <div class="socials">
+      <h3>Acompanhe os canais oficiais</h3>
+      <div class="social-links">
+        <a href="https://www.youtube.com/@alexsilva-negocios-online" target="_blank" class="social-btn">YouTube</a>
+        <a href="https://www.instagram.com/alexsilvanegociosonline" target="_blank" class="social-btn">Instagram</a>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Alex Silva - Negócios Online · Alexandre da Silva (CPF)
+    </footer>
+  </div>
+</body>
+</html>
