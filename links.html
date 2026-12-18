@@ -1,1 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Links | Alex Silva - Negócios Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #121620;
+      --surface-hover: #1a2130;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent-blue: #38bdf8;
+      --accent-purple: #a855f7;
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 18px 48px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #05080f;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.25);
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    p.bio {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .link-btn.primary {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.18));
+      border-color: var(--accent-blue);
+    }
+
+    .link-btn.youtube {
+      border-left: 4px solid #ef4444;
+    }
+
+    .link-btn.instagram {
+      border-left: 4px solid #ec4899;
+    }
+
+    .link-btn.facebook {
+      border-left: 4px solid #3b82f6;
+    }
+
+    .link-btn.apps {
+      border-left: 4px solid var(--accent-blue);
+    }
+
+    .link-btn.produtos {
+      border-left: 4px solid var(--accent-purple);
+    }
+
+    footer {
+      margin-top: 32px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <div class="avatar">AS</div>
+    <h1>Alex Silva • Negócios Online</h1>
+    <p class="bio">
+      Tecnologia prática | Método P.E.R.A.<br />
+      Apps, SaaS e Produtos Digitais
+    </p>
+
+    <div class="links-list">
+      <a href="https://alexsilva-negocios-online.com.br" class="link-btn primary">
+        🌐 Visitar Site Oficial (VSL)
+      </a>
+
+      <a href="https://alexsilva-negocios-online.com.br#frentes" class="link-btn apps">
+        💻 Criação de Apps & SaaS
+      </a>
+
+      <a href="https://alexsilva-negocios-online.com.br#frentes" class="link-btn produtos">
+        ⚡ Produtos Digitais
+      </a>
+
+      <a href="https://www.youtube.com/@alexsilva-negocios-online" target="_blank" rel="noopener" class="link-btn youtube">
+        ▶️ Canal no YouTube
+      </a>
+
+      <a href="https://www.instagram.com/alexsilvanegociosonline/" target="_blank" rel="noopener" class="link-btn instagram">
+        📸 Instagram (@alexsilvanegociosonline)
+      </a>
+
+      <a href="https://www.facebook.com/alexsilvanegociosonline" target="_blank" rel="noopener" class="link-btn facebook">
+        👍 Página no Facebook
+      </a>
+    </div>
+
+    <footer>
+      © 2026 Alex Silva - Negócios Online
+    </footer>
+  </main>
+</body>
+</html>
