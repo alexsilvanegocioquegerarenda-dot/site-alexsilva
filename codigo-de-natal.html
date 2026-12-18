@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz - O Código da Ceia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #5c1219 0%, #2a070b 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(42, 7, 11, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #d4af37, #f3d57a);
+      color: #2a070b;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .topo { text-align: center; padding: 20px 18px 14px; }
+    .topo h1 { font-size: 24px; color: #f6e09a; line-height: 1.25; margin-bottom: 8px; }
+    .topo p { font-size: 14px; color: #f1e3e3; line-height: 1.4; }
+    .hero-img { width: 100%; height: 190px; object-fit: cover; display: block; border-top: 2px solid #d4af37; border-bottom: 2px solid #d4af37; }
+    .content { padding: 20px 18px 24px; }
+    .progress-wrap { background: rgba(255,255,255,0.12); height: 6px; border-radius: 99px; margin-bottom: 18px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 25%; background: linear-gradient(90deg, #d4af37, #f6e09a); transition: width 0.3s; }
+    .step-label { font-size: 12px; color: #f3d57a; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .question { font-size: 20px; font-weight: 700; margin-bottom: 16px; line-height: 1.3; }
+    .option {
+      width: 100%;
+      text-align: left;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option:hover, .option.selected {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: #f3d57a;
+      transform: translateY(-1px);
+    }
+    .option strong { display: block; font-size: 15px; color: #f6e09a; margin-bottom: 2px; }
+    .option span { font-size: 13px; color: #eadada; }
+    .btn-gold {
+      width: 100%;
+      background: linear-gradient(180deg, #f3d57a 0%, #c89d28 100%);
+      color: #2a070b;
+      border: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+    .plan-card {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .plan-card.destaque { border-color: #f3d57a; background: rgba(212, 175, 55, 0.14); }
+    .selo {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: #f3d57a;
+      color: #2a070b;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .plan-name { font-size: 18px; font-weight: 800; color: #f6e09a; }
+    .plan-price { font-size: 26px; font-weight: 800; margin: 4px 0 2px; }
+    .plan-sub { font-size: 12px; color: #e2cece; margin-bottom: 10px; }
+    .plan-items { list-style: none; font-size: 13px; color: #f5ebeb; margin-bottom: 12px; }
+    .plan-items li { margin-bottom: 6px; padding-left: 16px; position: relative; }
+    .plan-items li::before { content: "✓"; color: #f3d57a; position: absolute; left: 0; font-weight: bold; }
+    .garantia { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 12px; font-size: 12.5px; color: #eadada; text-align: center; margin-top: 12px; }
+    .footer { font-size: 11px; color: #cbb2b2; text-align: center; padding: 14px 18px 20px; border-top: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topo">
+      <div class="badge">Quiz Exclusivo</div>
+      <h1>Qual é a Ceia de Natal Ideal para Você?</h1>
+      <p>Descubra em 1 minuto seu cardápio completo com média de preço e lista de compras pronta!</p>
+    </div>
+
+    <img src="img/ceia-topo.jpg" alt="Ceia de Natal" class="hero-img" onerror="this.style.display='none'" />
+
+    <div class="content" id="app"></div>
+
+    <div class="footer" id="footer"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const perguntas = [
+      {
+        titulo: "Quantas pessoas vão participar da sua ceia?",
+        opcoes: [
+          { t: "Até 6 pessoas", d: "Ceia prática, íntima e econômica" },
+          { t: "7 a 12 pessoas", d: "Ceia tradicional para a família" },
+          { t: "Mais de 12 pessoas", d: "Super ceia festiva para família grande" }
+        ]
+      },
+      {
+        titulo: "Qual é a sua prioridade hoje?",
+        opcoes: [
+          { t: "Economizar ao máximo", d: "Quero gastar pouco sem perder o clima de Natal" },
+          { t: "Equilíbrio entre sabor e preço", d: "Quero comida gostosa dentro do orçamento" },
+          { t: "Impressionar a família", d: "Quero uma mesa linda e completa" }
+        ]
+      },
+      {
+        titulo: "Quanto tempo você quer passar na cozinha dia 24?",
+        opcoes: [
+          { t: "O mínimo possível", d: "Prefiro adiantar quase tudo no dia 23" },
+          { t: "Meio período", d: "Consigo cozinhar com calma se tiver roteiro" },
+          { t: "Adoro cozinhar o dia todo", d: "Só quero receitas testadas e sem erro" }
+        ]
+      },
+      {
+        titulo: "O que mais te deixa em dúvida agora?",
+        opcoes: [
+          { t: "Pratos principais e acompanhamentos", d: "Ainda não decidi o cardápio" },
+          { t: "Sobremesas de Natal", d: "Quero opções bonitas e fáceis" },
+          { t: "Lista de compras e quantidades", d: "Tenho medo de faltar ou desperdiçar" }
+        ]
+      }
+    ];
+
+    let passo = 0;
+    let respostas = [];
+    const app = document.getElementById("app");
+    const footer = document.getElementById("footer");
+
+    footer.innerHTML = `${window.CONFIG.rodape.empresa}<br>${window.CONFIG.rodape.aviso}`;
+
+    function renderPergunta() {
+      const p = perguntas[passo];
+      const pct = ((passo + 1) / perguntas.length) * 100;
+      let html = `
+        <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+        <div class="step-label">Pergunta ${passo + 1} de ${perguntas.length}</div>
+        <div class="question">${p.titulo}</div>
+      `;
+      p.opcoes.forEach((o, i) => {
+        const sel = respostas[passo] === i ? "selected" : "";
+        html += `<button class="option ${sel}" onclick="selecionar(${i})"><strong>${o.t}</strong><span>${o.d}</span></button>`;
+      });
+      html += `<button class="btn-gold" onclick="avancar()" ${respostas[passo] === undefined ? "disabled" : ""}>${passo < perguntas.length - 1 ? "Responder e Avançar →" : "Ver Meu Cardápio Recomendado →"}</button>`;
+      app.innerHTML = html;
+    }
+
+    function selecionar(idx) {
+      respostas[passo] = idx;
+      renderPergunta();
+    }
+
+    function avancar() {
+      if (respostas[passo] === undefined) return;
+      if (passo < perguntas.length - 1) {
+        passo++;
+        renderPergunta();
+      } else {
+        renderResultado();
+      }
+    }
+
+    function renderResultado() {
+      const perfil = respostas[1] === 0 ? "Ceia Econômica e Inteligente" : respostas[1] === 2 ? "Ceia Festiva Completa" : "Ceia Tradicional Equilibrada";
+      let html = `
+        <div style="text-align:center; margin-bottom:18px;">
+          <div class="badge">Seu Resultado</div>
+          <h2 style="font-size:22px; color:#f6e09a; margin-bottom:6px;">${perfil}</h2>
+          <p style="font-size:14px; color:#eadada;">Com base nas suas respostas, preparamos 3 opções de acesso para você resolver a sua ceia hoje sem estourar o orçamento:</p>
+        </div>
+      `;
+      window.CONFIG.planos.forEach(pl => {
+        const precoFmt = pl.preco.toFixed(2).replace(".", ",");
+        const itensHtml = pl.itens.map(i => `<li>${i}</li>`).join("");
+        const link = pl.checkout || "#";
+        html += `
+          <div class="plan-card ${pl.destaque ? "destaque" : ""}">
+            ${pl.selo ? `<div class="selo">${pl.selo}</div>` : ""}
+            <div class="plan-name">${pl.nome}</div>
+            <div class="plan-price">R$ ${precoFmt}</div>
+            <div class="plan-sub">ou até ${pl.parcelas}x no cartão · Pix sem taxa</div>
+            <ul class="plan-items">${itensHtml}</ul>
+            <a href="${link}" class="btn-gold">Escolher ${pl.nome} →</a>
+          </div>
+        `;
+      });
+      html += `<div class="garantia"><strong>${window.CONFIG.garantia.nome} (${window.CONFIG.garantia.dias} dias):</strong> ${window.CONFIG.garantia.texto}</div>`;
+      app.innerHTML = html;
+    }
+
+    renderPergunta();
+  </script>
+</body>
+</html>
