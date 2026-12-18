@@ -619,4 +619,104 @@
             <p>Quizzes e trilhas que direcionam exatamente o que você precisa para o seu cenário.</p>
           </div>
           <div class="feature-card">
-            <h4>Acesso Rápido
+            <h4>Acesso Rápido e Simples</h4>
+            <p>Materiais digitais compatíveis com celular e computador para consultar quando quiser.</p>
+          </div>
+        </div>
+
+        <!-- Card: O Código da Ceia -->
+        <div class="recebeai-card" style="border-color: rgba(245, 158, 11, 0.35);">
+          <div class="recebeai-badge" style="background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a;">
+            Especial de Natal • Guia Prático
+          </div>
+          <h4>O Código da Ceia</h4>
+          <p>
+            Descubra o cardápio ideal com <strong>3 opções completas, receitas passo a passo e lista de compras pronta</strong> para um Natal sem estresse.
+          </p>
+          <div class="recebeai-actions">
+            <a href="quiz-codigo-de-natal.html" class="recebeai-btn-primary" style="background: linear-gradient(90deg, #dc2626, #f59e0b);">
+              🎄 Fazer Quiz da Ceia →
+            </a>
+            <a href="o-codigo-da-ceia.html" class="recebeai-btn-secondary">
+              Ver Página Completa
+            </a>
+          </div>
+        </div>
+
+        <!-- Card: Protocolo Noite Tranquila -->
+        <div class="recebeai-card" style="border-color: rgba(168, 85, 247, 0.35);">
+          <div class="recebeai-badge" style="background: rgba(168, 85, 247, 0.14); border-color: rgba(168, 85, 247, 0.4); color: #e9d5ff;">
+            Bem-estar • E-books & Áudios Guiados
+          </div>
+          <h4>Protocolo Noite Tranquila</h4>
+          <p>
+            Avaliação rápida para descobrir o plano ideal (<strong>Básico, Completo ou VIP</strong>) com guias ilustrados e faixas guiadas de relaxamento.
+          </p>
+          <div class="recebeai-actions">
+            <a href="quiz-noite-tranquila.html" class="recebeai-btn-primary" style="background: linear-gradient(90deg, #6366f1, #a855f7); color: #ffffff;">
+              🌙 Fazer Avaliação Agora →
+            </a>
+          </div>
+        </div>
+
+        <a href="https://www.instagram.com/alexsilvanegociosonline/" target="_blank" rel="noopener" class="cta-btn cta-produtos">
+          Explorar Produtos Digitais →
+        </a>
+      </div>
+    </section>
+
+    <!-- Método P.E.R.A. -->
+    <section id="metodo" class="pera-section">
+      <h2>Método P.E.R.A.</h2>
+      <p class="section-sub">O processo que guia cada aplicativo e produto digital que eu coloco no ar.</p>
+      <div class="pera-grid">
+        <div class="pera-card">
+          <div class="pera-letter">P</div>
+          <h4>Pensar</h4>
+          <p>Entender a dor real antes de escrever uma linha de código ou criar qualquer material.</p>
+        </div>
+        <div class="pera-card">
+          <div class="pera-letter">E</div>
+          <h4>Explorar</h4>
+          <p>Testar caminhos, validar a melhor arquitetura e simplificar o que é complexo.</p>
+        </div>
+        <div class="pera-card">
+          <div class="pera-letter">R</div>
+          <h4>Resolver</h4>
+          <p>Entregar uma solução funcional, rápida e pronta para gerar resultado na prática.</p>
+        </div>
+        <div class="pera-card">
+          <div class="pera-letter">A</div>
+          <h4>Aprimorar</h4>
+          <p>Evoluir continuamente com base no uso real para deixar tudo mais simples e eficiente.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="https://www.youtube.com/@alexsilva-negocios-online" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/alexsilvanegociosonline/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/alexsilvanegociosonlineoficial/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="copyright">
+        © 2026 Alex Silva - Negócios Online • Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(target) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === target);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      document.getElementById('panel-' + target).classList.add('active');
+    }
+  </script>
+</body>
+</html>
